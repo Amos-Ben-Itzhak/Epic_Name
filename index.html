@@ -1,0 +1,1469 @@
+
+import random
+
+#Lists and Dicts
+Countries={}
+Countries_Visual={}
+Country_Amount=0
+
+
+#Classes
+
+
+class Country:
+
+
+
+    def __init__ (self, name, opinion, allies, coast, IGOs, Mil, borders_you, Country_Amt):
+        self.name = name #String
+        self.opinion = opinion #Int +100 Love -100 At War
+        self.allies = allies #List
+        self.coast = coast #Bol
+        self.IGOs= IGOs #List
+        self.Mil= Mil #Float 1 strongest 0 weakest
+        self.borders_you = borders_you #Bol
+        self.Country_Amt = Country_Amt #Val
+        self.war_end_willingness=1 #Float 1 Never and 0 Fully
+
+    def exist(self) -> set:
+        result = {self.Country_Amt: self}
+        return result
+    def exist_visual(self) -> set:
+        result = {self.Country_Amt: self.name}
+        return result
+    
+
+
+    def war_test(self) -> bool:
+        if self.opinion<-90 and self.opinion != -100:
+            war_math=self.opinion*-1
+            war_math=war_math-90
+            war_roll=random.randint(1,10)
+            if war_roll<=war_math:
+                self.opinion=-100
+                return True
+            else:
+                return False
+        else:
+            return False
+        
+    def war_check(self) -> bool:
+        if self.opinion==-100:
+            return True
+        else:
+            return False
+
+            
+    def get_name(self) -> str:
+        return self.name
+    
+    def get_mil(self) -> float:
+        return self.Mil
+    
+    def change_war_willingness(self, incriment: float) -> None: #Incriment should be POSITIVE
+        self.war_end_willingness-=incriment
+        if self.war_end_willingness<0:
+            self.war_end_willingness=0
+
+    def change_mil(self, incriment: float):
+        self.Mil-=incriment
+        if self.Mil<0:
+            self.Mil=0
+
+
+    def interaction(self, Country_name: str, Tresury: float, Player_Mil: float) -> float: #Diplo Interactions
+
+
+
+
+
+
+
+        if self.opinion==100: #ALLIES
+            print(f"Hello, {Country_name}! You have been a great ally to {self.name} for a very long time! What can we do for you? ")
+            while True:
+                print()
+                print()
+                User_Choice_Action=int(input("What would you like to do?: Declare war(1), Pay money(2), Denounce(3), Break Alliance(4), Ask about allies(5), Ask about military strength(6), Ask about opinion(7), End Call(8): "))
+                if User_Choice_Action==1:
+                    print()
+                    Ensure_Input=input(f"Great leader! are you sure you want to declare war on {self.name}! if so type 'YES' if not type 'NO': ")
+                    if Ensure_Input=="YES":    
+                        print("WAR! WAR! Are you MAD! this is a death to our alliance and you know it! NEVER talk to me again!")
+                        self.opinion=-100
+                        break
+                if User_Choice_Action==2:
+                    print()
+                    print(f"Tresury: ${money_condenser(Tresury)}")
+                    print()
+                    User_Choice_Action=int(input(f"How much money would you like to give to {self.name}?: "))
+                    if Tresury>User_Choice_Action:
+                        Tresury-=User_Choice_Action
+                        print()
+                        print("Thank you for your donation to the alliance!")
+                    else:
+                        print()
+                        print("You do not have enough funds to do this!")
+                    if User_Choice_Action==0:
+                        print()
+                        print("But you gave us nothing...")
+                    User_Choice_Action=0
+                if User_Choice_Action==3:
+                    print()
+                    print("Denounce us? For what? We where your best ally? Who are you to denounce us you crazy freak!")
+                    self.opinion-=80
+                    print()
+                    break
+                if User_Choice_Action==4:
+                    print()
+                    print("Why break our alliance? We have been friends for so long? This will not be forgotten...")
+                    self.opinion-=50
+                    break
+                if User_Choice_Action==5:
+                    print()
+                    if self.allies and self.IGOs:
+                        print(f"Well, obviosly {Country_name}. But we are also allies with {self.allies} and we are members of the {self.IGOs}.")
+                    elif self.IGOs:
+                        print(f"Our only allies are you {Country_name}. But, we are members of {self.IGOs}.")
+                    elif self.allies:
+                        print(f"We are allies with you {Country_name} and also with {self.allies}.")
+                    else:
+                        print(f"Our only allies are you {Country_name}!")
+                if User_Choice_Action==6:
+                    print()
+                    print(f"Well using the GMS system with 1 being the best and 0 the worst our millitary strength is definetly a {self.Mil}.")
+                if User_Choice_Action==7:
+                    print()
+                    print(f"Well {Country_name}, you are our allies! ofcourse its 100!")
+                if User_Choice_Action==8:
+                    print()
+                    print("Goodbye!")
+                    print()
+                    break
+
+
+
+
+        elif self.opinion>50:#Friends
+            print()
+            print()
+            print(f"Hello, {Country_name}! You are a great friend to {self.name} and as such we are open to help with all your quarrels. What can we do for you? ")
+            while True: 
+                print()
+                print()
+                User_Choice_Action=int(input("What would you like to do?: Declare war(1), Pay money(2), Denounce(3), Declare Alliance(4), Ask about allies(5), Ask about military strength(6), Ask about opinion(7), End Call(8): "))
+                if User_Choice_Action==1:
+                    print()
+                    Ensure_Input=input(f"Great leader! are you sure you want to declare war on {self.name}! if so type 'YES' if not type 'NO': ")
+                    if Ensure_Input=="YES":
+                        print()
+                        if self.opinion>=85:
+                            print(f"WAR? Are you crazy! And I thought we could be allies? This is backstabbing! {Country_name} will soon fold to the power of {self.name}!")
+                        else:
+                            print(f"War? This is entirely unprovoked! Your people are liars! {self.name} trusted you. But I now see your true colors...")
+                        self.opinion=-100
+                        break
+                if User_Choice_Action==2:
+                    print()
+                    print(f"Tresury: ${money_condenser(Tresury)}")
+                    print()
+                    User_Choice_Action=int(input(f"How much money would you like to give to {self.name}?: "))
+                    if Tresury>User_Choice_Action:
+                        Tresury-=User_Choice_Action
+                        print()
+                        print(f"Thank you for your donation to {self.name}! We accept it greatfully.")
+                        self.opinion+=(User_Choice_Action*0.0001)
+                        self.opinion=round(self.opinion)
+                        if self.opinion>=100:
+                            self.opinion=99
+                    else:
+                        print()
+                        print("You do not have enough funds to do this!")
+                    if User_Choice_Action==0:
+                        print()
+                        print("But you gave us nothing...")
+                    User_Choice_Action=0
+                if User_Choice_Action==3:
+                    if self.opinion>=85:
+                        print()
+                        print(f"Denounce us? What did we do wrong? What have we done to you {Country_name}? Whatever, all our effort is meaningless to you!")
+                        self.opinion-=80
+                    else:
+                        print()
+                        print(f"Denounce us? You fool, you lie, when {self.name} thinks she has new friends they always backstab her in the back!")
+                        self.opinion-=80
+                if User_Choice_Action==4:
+                    if self.opinion>=85:
+                        print()
+                        print(f"{self.name} would be happy to ally with {Country_name}! I hope our allience wil last a mellenia!")
+                        self.opinion=100
+                    else:
+                        print()
+                        print(f"That is a lucrative deal, however we do not think that this is right for {self.name} now. However thanks for the proposition!")
+                if User_Choice_Action==5:
+                    if self.IGOs and self.allies:
+                        print()
+                        print(f"{self.name}'s allies are {self.allies}, and we are memebers of {self.IGOs}")
+                    elif self.IGOs:
+                        if self.opinion>=85:
+                            print()
+                            print(f"We are memebers of {self.IGOs}, however {self.name} dosent have any allies. Though {Country_name} can be the first!")
+                        else:
+                            print()
+                            print(f"We are memebers of {self.IGOs}, however {self.name} dosent have any allies.")
+                    elif self.allies:
+                        if self.opinion>=85:
+                            print()
+                            print(f"We are allies of {self.allies}, though {self.name} is open to more allies")
+                        else:
+                            print()
+                            print(f"{self.name} is allies with {self.allies}")
+                    else:
+                        if self.opinion>=85:
+                            print()
+                            print(f"We currently have no allies, though {Country_name} could be the first!")
+                        else:
+                            print()
+                            print(f"{self.name} has no allies and is not a member to any IGO")
+                if User_Choice_Action==6:
+                    Bottom=(self.Mil*100-(random.randint(0, 30)))/100
+                    Top=(self.Mil*100+(random.randint(0,30)))/100
+                    print()
+                    print(f"Our millitary strength is our secret, but if you must know we are somewhere between {Bottom} and {Top}")
+                if User_Choice_Action==7:
+                    print()
+                    print(f"From -100 to 100 {self.name} views {Country_name} as a {self.opinion}")
+                if User_Choice_Action==8:
+                    print()
+                    print("Farewell!")
+                    print()
+                    break
+
+
+
+
+        elif self.opinion>20:#Cordial
+            Complimented=False
+            print()
+            print()
+            print(f"Greetings, {Country_name}. You are now speaking to the leader of {self.name}. What must you tell me? ")
+            while True: 
+                print()
+                print()
+                User_Choice_Action=int(input("What would you like to do?: Declare war(1), Pay money(2), Denounce(3), Improve Relations(4), Ask about allies(5), Ask about military strength(6), Ask about opinion(7), End Call(8): "))
+                if User_Choice_Action==1:
+                    print()
+                    Ensure_Input=input(f"Great leader! are you sure you want to declare war on {self.name}! if so type 'YES' if not type 'NO': ")
+                    if Ensure_Input=="YES":
+                        print(f'War? With {self.name}! How dare you! Your evil "{Country_name}" will soon die to the justice of our land, die you dictatorial scum! ')
+                        break
+                if User_Choice_Action==2:
+                    print()
+                    print(f"Tresury: ${money_condenser(Tresury)}")
+                    print()
+                    User_Choice_Action=int(input(f"How much money would you like to give to {self.name}?: "))
+                    if Tresury>User_Choice_Action:
+                        Tresury-=User_Choice_Action
+                        print()
+                        print(f"Thank you for your donation to {self.name}! We accept it happily! This would be great use to our country!")
+                        self.opinion+=(User_Choice_Action*0.0001)
+                        self.opinion=round(self.opinion)
+                        if self.opinion>=100:
+                            self.opinion=99
+                    else:
+                        print()
+                        print("You do not have enough funds to do this!")
+                    if User_Choice_Action==0:
+                        print()
+                        print(f"Is what I would say if you gave us something! You people think you can scam {self.name}! This is unprovoked entirly")
+                        self.opinion-=5
+                        if self.opinion<=20:
+                            print(f"This angers me so much I dont wish to talk to you any more! Goodbye {Country_name}!")
+                            break
+                    User_Choice_Action=0
+                if User_Choice_Action==3:
+                    print()
+                    print(f"Denounce {self.name}? You crazy freak! you dont know anything about us! You just want more power you scum!")
+                    self.opinion-=80
+                if User_Choice_Action==4:
+                    print()
+                    if Complimented == False:
+                        print(f"Why thank you {Country_name} for your great compliment to {self.name}!")
+                        self.opinion+=5
+                        Complimented = True
+                    else:
+                        print(f"Stop with all these compliments!")
+                if User_Choice_Action==5:
+                    print()
+                    if self.IGOs and self.allies:
+                        print(f"{self.name}'s allies are {self.allies} and we are members of {self.IGOs}.")
+                    elif self.IGOs:
+                        print(f"{self.name} doesn't have any allies, although we are members of {self.IGOs}.")
+                    elif self.allies:
+                        print(f"{self.name}'s allies are {self.allies}.")
+                    else:
+                        print(f"{self.name} is proudly neutral! we have no allies or are members of any of those IGO's.")
+                if User_Choice_Action==6:
+                    print()
+                    if self.Mil>=0.8:
+                        print("Our millitary is very strong!")
+                    elif self.Mil>=0.6:
+                        print("Our millitary is strong!")
+                    elif self.Mil>=0.4:
+                        print("Our millitary is average.")
+                    elif self.Mil>=0.2:
+                        print("Our millitary is quite weak.")
+                    elif self.Mil>0:
+                        print("Our millitary is very weak.")
+                    else:
+                        print("We do not have a millitary!")
+                if User_Choice_Action==7:
+                    print()
+                    print(f"Well from -100 to 100 {self.name} rates {Country_name} a {self.opinion}!")
+                if User_Choice_Action==8:
+                    Complimented=False
+                    print()
+                    print(f"Farewell from {self.name}!")
+                    print()
+                    break
+
+
+
+
+        elif self.opinion>-20:#Nutral
+            Complimented=False
+            print()
+            print()
+            print(f"Greetings, {Country_name}. You are in contact with a diplomat from {self.name}. What do you need answering? ")
+            while True: 
+                print()
+                print()
+                User_Choice_Action=int(input("What would you like to do?: Declare war(1), Pay money(2), Denounce(3), Improve Relations(4), Ask about allies(5), Ask about military strength(6), Ask about opinion(7), End Call(8): "))
+                print()
+                print()
+                if User_Choice_Action==1:
+                    Ensure_Input = input(f"Great leader! are you sure you want to declare war on {self.name}! if so type 'YES' if not type 'NO': ")
+                    if Ensure_Input=="YES":
+                        print(f"WAR! sir do I understand you correctly? you {Country_name} want to go to war with {self.name}? Yes? Well while I am a lowly diplomat I'll have you know your puny excuse for a country will soon become but a footnote in history!")
+                if User_Choice_Action==2:
+                    print()
+                    print()
+                    print(f"Tresury: ${money_condenser(Tresury)}")
+                    print()
+                    print()
+                    User_Choice_Action=int(input(f"How much money would you like to give to {self.name}?: "))
+                    if Tresury>User_Choice_Action:
+                        Tresury-=User_Choice_Action
+                        print()
+                        print(f"Thank you for your donation to {self.name}! We accept it gladly. This would be of use to our country. We thank you for your generosity {Country_name}.")
+                        self.opinion+=(User_Choice_Action*0.0001)
+                        self.opinion=round(self.opinion)
+                        if self.opinion>=100:
+                            self.opinion=99
+                    else:
+                        print()
+                        print("You do not have enough funds to do this!")
+                    if User_Choice_Action==0:
+                        print()
+                        print(f"Is what I would say if you gave us something! You people think you can send {self.name} nothing! This is a waste of our government reasorces.")
+                        self.opinion-=7
+                        if self.opinion<=-20:
+                            print(f"This angered our government so much they notified me that they do not wish I talk to you anymore. Farewell {Country_name}.")
+                            break
+                    User_Choice_Action=0
+                if User_Choice_Action==3:
+                    print(f"Denounce us? are you sure? Yes? Well I will have to notify the government of {self.name} this... interesting... act. Until then farewell you dictatorial scum!")
+                    self.opinion-=80
+                    break
+                if User_Choice_Action==4:
+                    if Complimented == False:
+                        print(f"Why thank you {Country_name} for your compliment to {self.name}. Our leader will be glad to hear about this")
+                        self.opinion+=5
+                        Complimented = True
+                    else:
+                        print(f"Stop with all these compliments!")
+                        self.opinion-=1
+                    pass
+                if User_Choice_Action==5:
+                    if self.allies and self.IGOs:
+                        print(f"{self.name} has great diplomatic relations. We are currently allies with {self.allies} and are members of {self.IGOs}.")
+                    elif self.allies:
+                        print(f"{self.name} is currently allies with {self.allies} and we are not a member of any IGO.")
+                    elif self.IGOs:
+                        print(f"We are members of {self.IGOs}")
+                    else:
+                        print(f"{self.name} is proudly nuetral! we have no allies or are part of any opressive IGO")
+                if User_Choice_Action==6:
+                    if self.Mil>=0.7:
+                        print("Our army is very strong!")
+                    elif self.Mil>=0:
+                        print("Our army is well trained!")
+                    else:
+                        print(f"We have no army! {self.name} is proudly pro peace.")
+                if User_Choice_Action==7:
+                    print(f"From -100 to 100 {self.name}'s govermnetal stance is that {Country_name} is a {self.opinion}.")
+                if User_Choice_Action==8:
+                    Complimented=False
+                    print(f"Farewell {Country_name}.")
+                    break
+
+
+
+        elif self.opinion>-50:#Bad
+            print()
+            print()
+            print(f"Well, Greetings to you. Your actions disgust us here in {self.name}. Will you free us from your tyranny? ")
+            Complimented=False
+            while True: 
+                print()
+                print()
+                User_Choice_Action=int(input("What would you like to do?: Declare war(1), Pay money(2), Denounce(3), Improve Relations(4), Ask about allies(5), Ask about military strength(6), Ask about opinion(7), End Call(8): "))
+                print()
+                print()
+                if User_Choice_Action ==1:
+                    if User_Choice_Action==1:
+                        Ensure_Input = input(f"Great leader! are you sure you want to declare war on {self.name}! if so type 'YES' if not type 'NO': ")
+                        if Ensure_Input=="YES":
+                            print(f"{Country_name} declaring war on us? Who is even surprised? All you do is make the world worse for us civilized people! You have ruined the world not only in your homeland of Africa but also in the rest of earth! Your death is a win to us all")
+                            self.opinion=-100
+                            print("...")
+                            print("...")
+                            print(f"Our Diplomats have spoken with the leaders of {self.allies} and they will soon invade you!")
+                            Cool_Countries=["USA", "China", "Russia"]
+                            if self.name in Cool_Countries:
+                                print(f"Also who the heck messes with {self.name}")
+                            break
+                if User_Choice_Action==2:
+                    print()
+                    print(f"Tresury: ${money_condenser(Tresury)}")
+                    print()
+                    User_Choice_Action=int(input(f"How much money would you like to give to {self.name}?: "))
+                    if Tresury>User_Choice_Action:
+                        Tresury-=User_Choice_Action
+                        print()
+                        print(f"Thank you for your donation to {self.name}! We accept it... Though your motives feel quite... Alterior. But thats {Country_name} for you")
+                        self.opinion+=(User_Choice_Action*0.0001)
+                        self.opinion=round(self.opinion)
+                        if self.opinion>=100:
+                            self.opinion=99
+                    else:
+                        print()
+                        print("You do not have enough funds to do this!")
+                    if User_Choice_Action==0:
+                        print()
+                        print(f"Is what I would say if you gave us something! You foul country scams the rest of us with your fake gifts! this action will not help our realtions but will sour it further!")
+                        self.opinion-=15
+                        if self.opinion<=-50:
+                            print(f"This angered us so much we cease to want to talk to you! Farewell {Country_name}.")
+                            break
+                if User_Choice_Action==3:
+                    print(f"{Country_name}! Denouncing us! how shocking (ironically)! Well aslong as it keeps you in your fantasy of being a civilized nation!")
+                    if self.opinion - 80<=-100:
+                        self.opinion=-99
+                    else:
+                        self.opinion-=80
+                    break
+                if User_Choice_Action==4:
+                    if Complimented==False:
+                        print(f"Interesting... well, I guess {self.name} accepts your compliment. Though this is quite odd.")
+                        self.opinion+=5
+                        Complimented=True
+                    else:
+                        print("Dont try to pitty us! we know your tricks!")
+                        self.opinion-=2
+                if User_Choice_Action==5:
+                    print("You mean everyone who hates you? Well if you must know")
+                    if self.IGOs and self.allies:
+                        print(f"{self.allies} are all {self.name}'s friends and hate you equally. {self.IGOs} also hates you, and they are an IGO!")
+                    elif self.allies:
+                        print(f"{self.allies} are all {self.name}'s friends and hate you the same as us! So dont stoke the fire!")
+                    elif self.IGOs:
+                        print(f"The entirty of {self.IGOs} condemns {Country_name}!")
+                    else:
+                        print(f"Many people hate you! its so obvios I dont need to tell you their names")
+                if User_Choice_Action==6:
+                    if self.Mil>0:
+                        print(f"{self.name}'s army is incredibly powerfull!")
+                    else:
+                        print("While we have no army im sure that if you try us the rest of the world will make you fall!")
+                if User_Choice_Action==7:
+                    print(f"From 100 to -100 we view you at a {self.opinion}! You see how its low? Take that as a sign!")
+                if User_Choice_Action==8:
+                    print(f"Goodbye evil {Country_name}!")
+                    break
+
+
+
+
+        elif self.opinion>=-99:#Enemies
+            print()
+            print()
+            print(f"Its {Country_name} again? Well you are an evil people you know that? Everything you say is utterly evil. So go ahead speak your foul words. ")
+            Complimented=False
+            while True: 
+                print()
+                print()
+                User_Choice_Action=int(input("What would you like to do?: Declare war(1), Pay money(2), Denounce(3), Improve Relations(4), Ask about allies(5), Ask about military strength(6), Ask about opinion(7), End Call(8): "))
+                print()
+                print()
+                if User_Choice_Action==1:
+                    Ensure_Input = input(f"Great leader! are you sure you want to declare war on {self.name}! if so type 'YES' if not type 'NO': ")
+                    if Ensure_Input=="YES":
+                        if self.war_test():
+                            print(f"War with us? War with {self.name}? {Country_name} v. {self.name}?... Bring it ON! We were planning to kill you in the first place...")
+                        else:
+                            print(f"What a surprise! How could ANYONE expect the warmongoring {Country_name} to declare war on us... Go on, fight us, see where that goes")
+                        self.opinion=-100
+                        print()
+                        if self.allies:
+                            print(f"Oh yeah and we got {self.allies} to help us")
+                        break
+                if User_Choice_Action==2:
+                    print()
+                    print(f"Tresury: ${money_condenser(Tresury)}")
+                    print()
+                    User_Choice_Action=int(input(f"How much money would you like to give to {self.name}?: "))
+                    if Tresury>User_Choice_Action:
+                        Tresury-=User_Choice_Action
+                        print()
+                        print(f"Thank you for your donation to {self.name}. We will use this to... how do I put this... Kill you.")
+                        self.opinion+=(User_Choice_Action*0.0001)
+                        self.opinion=round(self.opinion)
+                        if self.opinion>=100:
+                            self.opinion=99
+                    else:
+                        print()
+                        print("You do not have enough funds to do this!")
+                    if User_Choice_Action==0:
+                        print()
+                        print(f"Is what I would say if you gave us something. But what do I expect from {Country_name}... Nothing.")
+                        if self.opinion>-79:
+                            self.opinion-=20
+                        else:
+                            self.opinion=-99
+                        if self.opinion==-99:
+                            print(f"Farewell {Country_name}.")
+                            break
+                    User_Choice_Action=0
+                if User_Choice_Action==3:
+                    print(f"Denounce us. Really? Gee, Who expected that? More correctly, Who DIDN'T expect that! {Country_name}ian scum")
+                    if self.opinion - 80<=-100:
+                        self.opinion=-99
+                    else:
+                        self.opinion-=80
+                    break
+                if User_Choice_Action==4:
+                    if Complimented==False:
+                        print(f"Well nice to see that {Country_name} has SOME dignety.")
+
+                        self.opinion+=5
+                        Complimented=True
+                    else:
+                        print(f"Complimenting Twice? Really {Country_name}? How more petty can you get.")
+                        if self.opinion-2<=-100:
+                            self.opinion=-99
+                        else:    
+                            self.opinion-=2
+                if User_Choice_Action==5:
+                    if self.allies and self.IGOs:
+                        print(f"All you need to know is that {self.allies} and {self.IGOs} are ready to kill you in a moment's notice")
+                    elif self.allies:
+                        print(f"{self.allies} You know whats common about all these nations? They all want to kill you.")
+                    elif self.IGOs:
+                        print(f"Heres a tip {Country_name}, dont mess with IGO's, Especially not {self.IGOs}")
+                    else:
+                        print(f"We dont need allies to kill you {Country_name}.")
+                if User_Choice_Action==6:
+                    print("Our Millitary is strong, thats all YOU need to know.")
+                if User_Choice_Action==7:
+                    print(f"From 100 to -100 we give you a {self.opinion}. See how low that is? Take a hint")
+                if User_Choice_Action==8:
+                    print("<The other side hangs up without any comment>")
+                    break
+        else: #At war
+            Money_Chosen=True
+            print()
+            print()
+            print(f"YOU ARE FUNDIMENTALLY EVIL AND AN ENEMY OF {(self.name.upper())} YOU CANNOT KEEP EXISITING! IF YOU MUST PLEASE DECLARE YOUR EVIL INTETNIONS! ")
+            while True:
+                print()
+                print()
+                User_Choice_Action=int(input("What would you like to do?: Sue For Peace(1), Ask about allies(2), Ask about opinion(3), End Call(4): "))
+                if User_Choice_Action==1:
+                    print()
+                    war_end=self.Mil*self.war_end_willingness
+                    Ensure_Input = input(f"Great leader! are you sure you want to Sue for peace with {self.name}! if so type 'YES' if not type 'NO': ")
+                    if Ensure_Input=="YES":
+                            print()
+                            if war_end*1<Player_Mil:
+                                print(f"Yes! Yes! Yes! Please, We accept to end the war without any other conditions! We will also not have any more gripes with you!")
+                                self.opinion=0
+                                break
+                            elif war_end*0.7<Player_Mil: #TBA: Concider Allies Power
+                                if Money_Chosen==True:
+                                    money_wanted=war_end-Player_Mil*100000
+                                    money_wanted=(random.randint((round(money_wanted/1.3)), money_wanted*2))
+                                    money_wanted=(money_condenser(money_wanted))
+                                    Money_Chosen=False
+                                    print(f"Sure but it will take some... Monitary deals. How about ${money_wanted}?")
+                                else:
+                                    print(f"As we said before we would like for you to pay ${money_wanted}!")
+                                Ensure_Input = input(f"Great leader, do you wish to accept this offer from {self.name}? if so type 'YES' else typle 'NO'")
+                                if Ensure_Input=="YES":
+                                    print()
+                                    print("The transaction was just accepted. This war is now over, thank you for your step to peace")
+                                    self.opinion=-30
+                                    break
+                                else:
+                                    print()
+                                    print("Well I guess the war continues")
+                            elif war_end*0.5<Player_Mil:
+                                if Money_Chosen==True:
+                                    money_wanted=2*(war_end-Player_Mil*100000)
+                                    money_wanted=(random.randint((round(money_wanted)), money_wanted*3))
+                                    money_wanted=(money_condenser(money_wanted))
+                                    Money_Chosen=False
+                                    print(f"Sure but it will take some... Monitary deals. How about ${money_wanted}?")
+                                else:
+                                    print(f"As we said before we would like for you to pay ${money_wanted}!")
+                                Ensure_Input = input(f"Great leader, do you wish to accept this offer from {self.name}? if so type 'YES' else typle 'NO'")
+                                if Ensure_Input=="YES":
+                                    print()
+                                    print("The transaction was just accepted. This war is now over, thank you for your step to peace")
+                                    self.opinion=-30
+                                    break
+                                else:
+                                    print()
+                                    print("Well I guess the war continues")
+                            else:
+                                print(f"Peace? Peace? Peace with {Country_name}!!! NEVER, EVER, EVER, NEVER!")
+                if User_Choice_Action==2:
+                    print()
+                    if self.allies and self.IGOs:
+                        print(f"So you want a list of people who want to kill you? Ok, well here they are {self.allies} and {self.IGOs}")
+                    elif self.allies:
+                        print(f"Let me list everone who wants to kill you! Lets see, well obviously {self.name} but also {self.allies}")
+                    elif self.IGOs:
+                        print(f"{Country_name}, {self.IGOs} they all wanna kill you")
+                    else:
+                        print(f"{self.name} and {self.name} ALONE will kill you puny scum")
+                if User_Choice_Action==3:
+                    print("Well we obviosly rate you a -100. Thats obvious to all!")
+                if User_Choice_Action==4:
+                    print()
+                    print("Goodbye, scum")
+                    break
+        return Tresury
+
+#Class Defs
+
+#Countries
+if True: 
+    #Neighbors
+    Country_Amount+=1
+    Tanzania = Country("Tanzania", 10, None, True, "EAC", 0.3, True, Country_Amount)
+    Countries.update(Tanzania.exist())
+    Countries_Visual.update(Tanzania.exist_visual())
+
+    Country_Amount+=1
+    Uganda = Country("Uganda", -30, None, False, "EAC", 0.1, True, Country_Amount)
+    Countries.update(Uganda.exist())
+    Countries_Visual.update(Uganda.exist_visual())
+    Country_Amount+=1
+
+    Rwanda=Country("Rwanda", 50, None, False, "EAC", 0.4, True, Country_Amount)
+    Countries_Visual.update(Rwanda.exist_visual())
+    Countries.update(Rwanda.exist())
+    Country_Amount+=1
+
+    DRC = Country("The DRC", -70, None, True, "EAC", 0.6, True, Country_Amount)
+    Countries_Visual.update(DRC.exist_visual())
+    Countries.update(DRC.exist())
+    Country_Amount+=1
+
+    Kenya = Country("Kenya", 0, None, True, "EAC", 0.3, True, Country_Amount)
+    Countries.update(Kenya.exist())
+    Countries_Visual.update(Kenya.exist_visual())
+
+
+    #Outer Powers
+
+    #Germany = Country()
+
+    Russia = Country("Russia", 20, ["China"], True, "BRICS", 1, False, Country_Amount)
+    Countries_Visual.update(Russia.exist_visual())
+    Countries.update(Russia.exist())
+
+    #UK = Country()
+
+    Country_Amount+=1
+    USA = Country("The United States", -20, ["Germany", "UK", "India"], True, "NATO", 1, False, Country_Amount)
+    Countries.update(USA.exist())
+    Countries_Visual.update(USA.exist_visual())
+
+    Country_Amount+=1
+    China = Country("China", 0, ["Russia"], True, "BRICS", 1, False, Country_Amount)
+    Countries_Visual.update(China.exist_visual())
+    Countries.update(China.exist())
+
+    #India = Country()
+
+
+    #Test Countries
+    Country_Amount+=1
+    Test_Ally = Country("Test_Ally", 100, None, True, None, 0.82, True, Country_Amount)
+    Countries_Visual.update(Test_Ally.exist_visual())
+    Countries.update(Test_Ally.exist())
+
+    Country_Amount+=1
+    Test_Friend = Country("Test_Friend", 87, None, True, ["Test_IGO"], 0.75, True, Country_Amount)
+    Countries_Visual.update(Test_Friend.exist_visual())
+    Countries.update(Test_Friend.exist())
+
+    Country_Amount+=1
+    Test_Cordial = Country("Test_Cordial", 38, ["Tanzania, Test_War"], True, None, 0.96, True, Country_Amount)
+    Countries_Visual.update(Test_Cordial.exist_visual())
+    Countries.update(Test_Cordial.exist())
+
+    Country_Amount+=1
+    Test_Neutral = Country("Test_Neutral", -4, None, True, ["Test_IGO"], 0.02, True, Country_Amount)
+    Countries_Visual.update(Test_Neutral.exist_visual())
+    Countries.update(Test_Neutral.exist())
+
+    Country_Amount+=1
+    Test_Bad = Country("Test_Bad", -32, ["Uganda"], True, None, 0.48, True, Country_Amount)
+    Countries_Visual.update(Test_Bad.exist_visual())
+    Countries.update(Test_Bad.exist())
+
+    Country_Amount+=1
+    Test_Enemies = Country("Test_Enemies", -67, None, True, None, 0.84, True, Country_Amount)
+    Countries_Visual.update(Test_Enemies.exist_visual())
+    Countries.update(Test_Enemies.exist())
+
+    Country_Amount+=1
+    Test_War = Country("Test_War", -100, None, True, None, 0.4, True, Country_Amount)
+    Countries_Visual.update(Test_War.exist_visual())
+    Countries.update(Test_War.exist())
+
+
+#VAR DEFS
+
+
+#HUD
+if True:
+    Mil=random.randint(0, 20)/100
+    GDP= random.randint(40000000000,65000000000)
+    Pop= random.randint(20000000, 55000000)
+    Growth=random.randint(-10,20) #Percent
+    Tax_rate=random.randint(5, 25) #Percent
+    Tax_effectivness= random.randint (0, 50) #Percent
+    Tresury=random.randint(0, 100000) + ((Tax_rate/100)*(GDP/Pop)*(Tax_effectivness/100))
+    War_Exaustion=0 #Float 0-1 0 full support 1 total exaustion
+
+#Names Ect.
+
+Country_Name=""
+
+#User
+if True:
+    User_Choice_Main=0 #Main Choice of Internal Foreghn or next turn
+    Chosen_Country=0 #Country they chose to contact name
+    User_Choice_Country=0 #Country they chose numerical value
+    User_Choice_Internal=0 #Internal issues selections screen
+
+#Events
+Year=1
+
+#Internal Issues:
+InternalTemp1=0 #Temp var
+
+
+#War
+if True:
+    Country_Checked=0 #In Warcheck loop
+    WarI=0 #Temp Var
+    WarI2=0 #Temp Var
+    WarI3=0 #Temp Var
+    At_War_With=[Test_War] 
+    At_War_With_Visual=[Test_War.get_name()] #Shows country names not IDS
+    War_Declerations=[]
+    War_Resolututions=0 #Amount of people we are at war with
+    Mil_sets=[]#The outcome of a war
+    Soldier_Desertion_Check=False
+    Combat_Selection=0
+    Dogfight_Selection=0
+    Succesfully_Evaded=False#If you have evaded the enemy fighters
+    Dogfight_Surrender=0 #Surrender Procegure var
+    Dogfight_Random_Surrender=0 #Used for random outcomes in surrender
+    Fight_Back_Dogfight=0 #If you choose to fight back after surrender
+    Dive_down_surrender=0 #If you chose to dive down
+    Dive_down_random=0
+
+
+
+#FUNC DEFS
+
+#Condences stuff to look more visually readable
+
+def money_condenser(Raw: int):
+    if Raw>1000000000000: # 1T
+        Raw=Raw/1000000000000
+        Raw=round(Raw, 2)
+        Raw= str(Raw) + "T"
+    elif Raw>1000000000: #1B
+        Raw=Raw/1000000000
+        Raw=round(Raw, 2)
+        Raw=str(Raw) + "B"
+    elif Raw>1000000: #1M
+        Raw=Raw/1000000
+        Raw=round(Raw, 2)
+        Raw=str(Raw) + "M"
+    elif Raw>1000: #1k
+        Raw=Raw/1000
+        Raw=round(Raw, 2)
+        Raw=str(Raw) + "k"
+    else:
+        Raw=round(Raw, 2)
+    return Raw
+
+#Prints Finanaces when needed
+
+def country_finances(Bank: int, GDP: int, Growth: int, Pop: int, Mil: float):
+    Bank=money_condenser(Bank)
+    GDP=money_condenser(GDP)
+    Pop=money_condenser(Pop)
+    print(f"Tresury: ${Bank} ")
+    print(f"GDP: ${GDP} ")
+    print(f"GDP Growth: {Growth}%")
+    print(f"Population: {Pop} People")
+    print(f"Millitary Power: {Mil}")
+    return ""
+
+def war_loop(Enemy_Vis: str, Enemy_Mil: float, Mil: float, your_country_name: str, War_Exaustion: float, Tresury: int, Enemy) -> list: 
+    Soldier_Desertion_Check=False
+    War_Type=random.randint(1,1) #Should be 1-3 but thats later
+    if War_Type==1: #Urban
+        print(f"Your army aproaches a large city in the territory of {Enemy_Vis}. It has large buildings a is a busling metropolis with millions of poor citizens. The choice is yours Great Leader, what do you do.")
+        if Mil>0.9:
+            Combat_Selection=int(input("Nuke 'em (1), Launch an airstrike (2), Launch a large scale ground invasion (Under Development), Launch a small taskforce (Under Development), Run away (5), Camp out(Under Development), Warn them(Under Development), Surrender(8)"))
+        elif Mil>0.5:
+            Combat_Selection=int(input("Launch an airstrike (2), Launch a large scale ground invasion (Under Development), Launch a small taskforce (Under Development), Run away (5), Camp out(Under Development), Warn them(Under Development), Surrender(8)"))
+        elif Mil>0.2:
+            Combat_Selection=int(input("Launch an airstrike (2) ,Launch a large scale ground invasion (Under Development), Launch a small taskforce (Under Development), Run away (5), Camp out(Under Development), Warn them(Under Development), Surrender (8)"))
+        elif Mil!=0:
+            Combat_Selection=int(input("Launch an airstrike (2) ,Launch a small taskforce (Under Development), Run away (5), Camp out(Under Development), Warn them(Under Development), Surrender (Under Development)"))
+        else:
+            print("But you this is only a recon group so you cant do anything")
+        
+        #War Desertion
+        if War_Exaustion>=0.8:
+            Soldier_Desertion_Check=random.randint(1,round(10-((War_Exaustion-0.8)*50)))
+            if Soldier_Desertion_Check==1:
+                Soldier_Desertion_Check=True
+            else: 
+                Soldier_Desertion_Check= False
+        if Soldier_Desertion_Check==True:
+            Combat_Selection=8
+
+
+
+        #if Combat_Selection==8 or Soldier_Desertion_Check==True: #Surrender your troops, higher chance for peace, possible in earlier ones if ur war exaustion is too high that they auto do this
+            #if Soldier_Desertion_Check==True:
+                #print()
+                #print("Your move is ready to be done, weapons ready, everything. Then reports from the advisor 'Great leader! reports from the lines are saying the soldiers are surrendering themselves to the enemy!' Due to the general hate of the war your soldiers have deserted your front! As such making your goals impossible.")
+                #Mil-=0.08
+                #Combat_Selection=0
+            #else:
+                #print("With orders from the advisor, your troops surrender")
+                #Mil-=0.08
+                #Combat_Selection=0
+        if Combat_Selection==1 and Mil>0.9: #Nuke
+            print()
+            print(f"Tresury: ${money_condenser(Tresury)}")
+            print()
+            Combat_temp=input("This action will cost $80M are you sure you want to do this? If so type 'YES'")
+            if Combat_temp=="YES":
+                if Tresury-80000000>=0:
+                    Tresury-=80000000
+                    print()
+                    print("The sirens of the city ring as millions feel shock and pain \n'Mama what is this noise?' a little child tells to his mother \n'I dont know.' she responds \nyour missile slowly aproaches the city as babies begin to cry from the noise, dogs howl, everyone suffers then \n *Boom*. \nThe whole city is gone millions perished in the flames, millions more will from radiation. \n'Great leader, the city is flattened' your advisor says. \nYour troops enter the desolate city with a smirk on their faces. Every single civilian shot and killed on sight. No gods, or kings, only man. For now.")
+                    Enemy.change_war_willingess(0.4)
+                    Enemy.change_mil(0.05)
+                    print()
+                    print("You have taken the ruins of the city")
+                else:
+                    print()
+                    print("You do not have the funds to do this!")
+                    print("Due to your inaction you do not do anything this attack and as such loose this battle!")
+        if Combat_Selection==2: #Airsrike Also you should add Mil>0.5 but i need a verson to show class :)
+            if Enemy_Mil>=0.1: #Has Fighters add dogfight
+                print("Your bombers ready, the order comes to take off, engines turning, it takes off into the air. 'Great leader!' your advisor says 'Enemy fighters spotted flying towards your bomber!' What do you do?")
+                print()
+                Dogfight_Selection=int(input("Try to avoid them(1), Go head on(2), Flank them(UNDER DEVELOPMENT), Try to call in support(UNDER DEVELOPMENT), Back Down(5)"))
+                print()
+                if Dogfight_Selection==1:
+                            Succesfully_Evaded=False
+                            print("To evade the pilot begins to dive down\nThe pilot begins diving down faster then ever his plane speeding faster then ever\nALTATUDE TO LOW ALTAUDE TO LOW\n'Sir the pilot wants to know when they should pull up' your advisor says'")
+                            print()
+                            Dive_down_surrender=int(input("At what hight should he bail: 3000ft(1), 2000ft(2), 1000ft(3), 500ft(4), 100ft(5): "))
+                            print()
+                            #3k ft
+                            if Dive_down_surrender==1:
+                                Dive_down_second=round((Mil*20))
+                                Dive_down_random=random.randint(1, Dive_down_second)
+                                if Dive_down_random==1:
+                                    print("Your pilot begins diving lower and lower, at 3000ft they yank their plane up however to no avail, the plane begins falling faster and faster as the pilot pushes buttons\nSTALL STALL STALL\nthe pilot screams realizing his death.\nBOOOOM, then the radars go down")
+                                    print()
+                                    Tresury-=7000
+                                    Mil-=0.03
+                                else:
+                                    print("Your pilot begins going down and down, at 3000ft they yank the plane up, dashing farther and farther. The pilot thinks he lost the enemy planes 'Great leader I think we lost them'")
+                                    print()
+                                    Dive_down_second=6-round((Enemy_Mil*5))
+                                    Dive_down_random=random.randint(1,6-round(Enemy_Mil*5))
+                                    if Dive_down_random==1:
+                                        print("Rakatakataka the bullets fly,\nThe eneemy spotted them, the plane beings to dash faster and faster it is to no avail.\n BOOOOOM is heared in the radio, then just static")
+                                        print()
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                    else:
+                                        Succesfully_Evaded=True
+
+
+
+                            #2k ft
+                            if Dive_down_surrender==2:
+                                Dive_down_second=round((Mil*15))
+                                Dive_down_random=random.randint(1,Dive_down_second)
+                                if Dive_down_random==1:
+                                    print("The pilot begins twirling round and round as they reach 2000 ft,\nThe pilot begins pushing the throttle back attamping to level\nCuLunk the throttle of the plane falls off 'OH GOD NO' the pilot says the plane begins spiralling out of control,\n 1000 FEET\n500 FEET the alotmeter screams, \nLOW LOW LOW----BOOOM, the plane smashes on the ground")
+                                    print()
+                                    Tresury-=7000
+                                    Mil-=0.03
+                                else:
+                                    print("Your pilot begins flying down and down to 2000ft beutifully dashing around as if it was dancing\nAt 2000ft the pilot yanks the throttle forward, as he begins to stablize the plane.")
+                                    print()
+                                    Dive_down_second=11-round((Enemy_Mil*10))
+                                    Dive_down_random=random.randint(1,11-round(Enemy_Mil*10))
+                                    if Dive_down_random==1:
+                                        print("But, this show wasent unnoticed by the enemy fighters\nAll bullets fly\nRakatakatakataka the bullets roar around your plane\nYou hear the pilot's head rip off of his body by a bullet smashing through the windshield\nTSHAAABOOM, and the plane is down")
+                                        print()
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                    else:
+                                        Succesfully_Evaded=True
+
+
+                            #1k ft
+                            if Dive_down_surrender==3:
+                                Dive_down_second=round((Mil*10))
+                                Dive_down_random=random.randint(1,Dive_down_second)
+                                if Dive_down_random==1:
+                                    print("The pilot begins dashing lower and lower \n2000FT DROPPING, 2000FT DROPPING The altometer calls, they are gonna go lower.\nat 1000ft the pilot pulls up however the engines begin to slow down quickly\n'I think a cog went loose!' the pilot calls urgently,\nThe pilot quickly bails out of the plane and the plane slowly glides down to a crash.")
+                                    print()
+                                    Tresury-=7000
+                                    Mil-=0.03
+                                else:
+                                    Dive_down_second=15-round((Enemy_Mil*10))
+                                    Dive_down_random=random.randint(1,(15-round(Enemy_Mil*10)))
+                                    print("The pilot begins flying lower and lower\n2000FT the altometer declares, too high.\n1500FT, too high\n1000FT, perfect.\nThe pilot begins slowly bring up the plane to a stable position, the plane has reached 1000 feet")
+                                    print()
+                                    if Dive_down_random==1:
+                                        print("The pilot looks back and arround his plane assesing the situation.\nIn the corner of his eye he spots a large bird in the distance.\nBut those aint birds\nRakataka the bullets fly at the plane hitting every single part of it. The helmet of the pilot instantly gets hit by a flying bullet\n'AHHH' he gasps for air, but no air is there. His death, will sadden the entire nation")
+                                        print()
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                    else:
+                                        Succesfully_Evaded=True
+                            #500 ft
+                            if Dive_down_surrender==4:
+                                Dive_down_second=round((Mil*5))
+                                Dive_down_random=random.randint(1,Dive_down_second)
+                                if Dive_down_random==1:
+                                    print("The pilot begins diving down with a near 90º angle, faster faster, lower lower. \nThey begins diving lower, going faster\n500FT the altometer calls, he yanks the throttle back, and the plane begins to curve, but they have gone to fast\n'No No No No' they call as the plane approaches crash zone.\nPSSSSHHH, the plane hits the gorund, and only static is heard")
+                                    print()
+                                    Tresury-=7000
+                                    Mil-=0.03
+                                else:
+                                    Dive_down_second=21-round((Enemy_Mil*10))
+                                    Dive_down_random=random.randint(1,(21-round(Enemy_Mil*10)))
+                                    print("The pilot begins diving lower and lower with a naer 90º angle. Lower, lower, lower\n1000FT the altometer calls\n500FT it calls, the pilot begins pulling back the throttle butifly, and with a quick curve stablaizes at 500ft")
+                                    print()
+                                    if Dive_down_random==1:
+                                        print("This dive wasent unoticed by the enemy planes, a gunner from one of the plane slowly turns his gun towards the pilot.\nTchaBOOM, the bullet fires hitting your pilots wing\n'MAYDAY, MAYDAY' he calls\nBut he called mayday a bit too late. The plane crashes on the ground witha big swoop")
+                                        print()
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                    else:
+                                        Succesfully_Evaded=True
+
+
+                            #100 ft
+                            if Dive_down_surrender==5:
+                                Dive_down_second=round((Mil*15))
+                                Dive_down_random=random.randint(1,Dive_down_second)
+                                if Dive_down_random==1:
+                                    print("The pilot attempts to do the impossible, 100 feet, and he begins to dive\nlower, lower, lower\n1000\n500\n200\n100. Perfect\nHe lets go of the throttle in relaxation, but that aint what you do at 100ft.\nBut he realized too late.")
+                                    print()
+                                    Tresury-=7000
+                                    Mil-=0.03
+                                else:
+                                    Dive_down_second=26-round((Enemy_Mil*10))
+                                    Dive_down_random=random.randint(1,Dive_down_second)
+                                    print("The pilot laughs, 'this is easy work he says'.\nThey begin diving faster and faster, even humming red baron under their breath\nat 100ft they pull up\nperfectly streight, didnt break a sweat")
+                                    print()
+                                    if Dive_down_random==1:
+                                        print("But another madlad there will always be. Right behind them they notice an enemy plane\nPTSHHHH\nThe air leaves the plane, But, the pilot knows its fine, 100ft aint much.\nBut the bullet in his head aint fine.")
+                                        print()
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                    else:
+                                        Succesfully_Evaded=True
+                            
+                            if Succesfully_Evaded==True:
+                                print("The pilot has evaded the enemy fighters and is now looking over the city. 'Great leader permission to fire?'. Before you are even allowed to answer the advisor interjects 'Yes, yes, yes' He says\nThe fate of the city is sealed\nMommy, what is this big bird? A little boy asks\nThe mom looks up, terror in her eyes\n'Son that bird is an enemy' she begins panicking more more more, until\nBOOOM BABOOM, BABOOM. The plane dropps its bombs, nothing more left of it.")
+                                print()
+                                Enemy.change_war_willingness(0.2)
+                                Enemy.change_mil(0.03)
+                if Dogfight_Selection==2:
+                                Succesfully_Evaded=False
+                                print("Your bomber starts fighting the fighers\nRakatakataka the bullets fly around your bomber however its clear that this will not result in your favor what do you do?")
+                                print()
+                                Fight_Back_Dogfight=int(input("Evade(1), Go head on(2), Kamakazi(3)"))
+                                print()
+                                if Fight_Back_Dogfight==1:
+                                    print("Your bomber attempts to outmenouver the fighers gliding left and right, barrel rolling, all it takes.")
+                                    print()
+                                    Surrender_Dogfight=random.randint(1,round(10-(Mil/2)))
+                                    if Surrender_Dogfight==1:
+                                        print("Swoosh! the bomber starts dashing left and right evading the bullets, continuing fire on the enemy \n Shwoosh you hear from the microphone, as faint sounds of explosions echo through the microphone. You have emerged, victorios.")
+                                        print()
+                                        War_Exaustion-=0.4
+                                        Enemy.change_mil(0.05)
+                                        Succesfully_Evaded=True
+
+                                    else:
+                                        print("Your pilot begins dodging the bullets however this is not enough, the enemy's fighers begin fireing at your bomber\nA beeping sound begins, to rattle through the microphone 'MAYDAY IM DOWN' the pilot screams as his plane rapidly swerls\nYou hear one last boom, then static.")
+                                        print()
+                                        Tresury-=5000
+                                        War_Exaustion+=0.05
+                                        Mil-=0.01
+
+                                if Fight_Back_Dogfight==2:
+                                    print("Your bomber begins fireing at the fighters trying to shoot them down \nengines roar through the microphone as bullets crash into the plane")
+                                    print()
+                                    Dogfight_Random_Surrender=random.randint(1,1+round((Enemy_Mil**2)*8))
+                                    if Dogfight_Random_Surrender==1:
+                                        print("Your pilot begins shooting faster and faster aiming their gun left and right\nRakataka BOOM\nRakataka BOOM\n all the planes begin dropping one by one, the pilot remains victorius")
+                                        print()
+                                        War_Exaustion-=0.4
+                                        Enemy.change_mil(0.05)
+                                        Succesfully_Evaded=True
+
+                                    else:
+                                        print("Your pilot begins fireing at the enemy fighters, but the bomber is no match for the squadron\nRakataka the bullets fly, not much the bomber can do now,\nTshhh a bullet flies inside the cockpit, the pilot lets out a scream, then nothing. Just the sound of a falling plane")
+                                        print()
+                                        Tresury-=5000
+                                        War_Exaustion+=0.05
+                                        Mil-=0.01
+                                if Fight_Back_Dogfight==3:
+                                    print("The pilot hears the orders presented to him, he sighs and begins lining the bomber to the city")
+                                    print()
+                                    if War_Exaustion<=0.1:
+                                        print("He begins speeding up towards the city\nhe says nothing, just moves forward.\nALTATUDE TOO LOW ALTATUDE TOO LOW the monitor screams, the pilot dosent look back\nBOOOM, the pilot hit the target")
+                                        print()
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                        Enemy.change_mil(0.1)
+                                    else: 
+                                        print("The the pilot begins to speak, no advisor the pilot himself \n'Great leader, I have a spouse and kids, I cannot take this order'\nHis radar shows him slowly gliding to the city, he never appears again")
+                                        print()
+                                        Tresury-=10000
+                                        Mil-=0.03
+                                        War_Exaustion+=0.06
+                                
+                                if Succesfully_Evaded==True:
+                                    print("The pilot has beaten the enemy fighters and is now looking over the city. 'Great leader permission to fire?'. Before you are even allowed to answer the advisor interjects 'Yes, yes, yes' He says\nThe fate of the city is sealed\nMommy, what is this big bird? A little boy asks\nThe mom looks up, terror in her eyes\n'Son that bird is an enemy' she begins panicking more more more, until\nBOOOM BABOOM, BABOOM. The plane dropps its bombs, nothing more left of it.")
+                                    Enemy.change_war_willingness(0.2)
+                                    Enemy.change_mil(0.03)
+                if Dogfight_Selection==5:
+                    Surrender_Dogfight=random.randint(1,(round(Enemy_Mil*4)))
+                    if Surrender_Dogfight!=1:
+                        print("Your bomber begins turning away from the fighters dashing away with the payload. \nRakatakakakakakaka \nThe fighters being fireing on the bomber. What do you tell the pilot to do?")
+                        Surrender_Dogfight=int(input("Go faster(1), Drop the bombs(2), Turn around and fire back(3), Dive down(4), Kamakazi(5)"))
+                        if Surrender_Dogfight==1:
+                            Dogfight_Random_Surrender=random.randint(1, (1+round(Enemy_Mil*5)))
+                            if Dogfight_Random_Surrender==1:
+                                print("as it dashes faster and faster the fighters find it hard to keep up with your bomber. \n the figters find it harder and harder to aim onto your bomber, untill they are but specks in the sky.")
+                                print()
+                                print("The bomber has sucsessfully evaided the enemy planes, though it took very minor damage")
+                                Tresury-=2500
+                            else:
+                                print("Your bomber begins accelerating faster however this manuonver isnt ignored by the enemy fighers \nRakatakataka the bullets fire \n BOOOM echos through the microphone 'Sir, Sir, im down im hit mayday maday!'")
+                                Tresury-=5000
+                                War_Exaustion+=0.05
+                                Mil-=0.01
+                        if Surrender_Dogfight==2:
+                            print("Your pilot begins dropping its bombs over the suburbs of the city \n ChuKu Booom ChuKu Boom \n little towns destroyed by your bomber, but, thats the price of war")
+                            Dogfight_Random_Surrender = random.randint (1,2)
+                            if Dogfight_Random_Surrender == 1:
+                                print("This bombing campaign has left your pilot blindsighted and enemy fighters soon begin to approach the plane. \nRakataka the bullets scream \n'Mayday Mayday Mayday' the pilot screams, sadly its a bit too late")
+                                Tresury-=5000
+                                War_Exaustion+=0.05
+                                Mil-=0.01
+                            Enemy.change_war_willingness(0.08)
+                            Enemy.change_mil(0.02)
+                        if Surrender_Dogfight==3:
+                            Dogfight_Random_Surrender=random.randint(1,(6-(round(Mil*2.5))))
+                            if Dogfight_Random_Surrender==1:
+                                print("Your bomber turn around to start fighting the fighers\nRakatakataka the bullets fly around your bomber however its clear that this will not result in your favor what do you do?")
+                                Fight_Back_Dogfight=int(input("Evade(1), Go head on(2), Kamakazi(3)"))
+                                if Fight_Back_Dogfight==1:
+                                    print("Your bomber attempts to outmenouver the fighers gliding left and right, barrel rolling, all it takes.")
+                                    Surrender_Dogfight=random.randint(1,round(10-(Mil/2)))
+                                    if Surrender_Dogfight==1:
+                                        print("Swoosh! the bomber starts dashing left and right evading the bullets, continuing fire on the enemy \n Shwoosh you hear from the microphone, as faint sounds of explosions echo through the microphone. You have emerged, victorios.")
+                                        print()
+                                        print(f"The pilot gains the highest order {your_country_name} can give.")
+                                        War_Exaustion-=0.4
+                                        Enemy.change_mil(0.05)
+                                    else:
+                                        print("Your pilot begins dodging the bullets however this is not enough, the enemy's fighers begin fireing at your bomber\nA beeping sound begins, to rattle through the microphone 'MAYDAY IM DOWN' the pilot screams as his plane rapidly swerls\nYou hear one last boom, then static.")
+                                        Tresury-=5000
+                                        War_Exaustion+=0.05
+                                        Mil-=0.01
+
+                                if Fight_Back_Dogfight==2:
+                                    print("Your bomber begins fireing at the fighters trying to shoot them down \nengines roar through the microphone as bullets crash into the plane")
+                                    Dogfight_Random_Surrender=random.randint(1,1+round((Enemy_Mil**2)*8))
+                                    if Dogfight_Random_Surrender==1:
+                                        print("Your pilot begins shooting faster and faster aiming their gun left and right\nRakataka BOOM\nRakataka BOOM\n all the planes begin dropping one by one, the pilot remains victorius")
+                                        print()
+                                        print(f"The pilot gets the highest award {your_country_name} can give")
+                                        War_Exaustion-=0.4
+                                        Enemy.change_mil(0.05)
+                                    else:
+                                        print("Your pilot begins fireing at the enemy fighters, but the bomber is no match for the squadron\nRakataka the bullets fly, not much the bomber can do now,\nTshhh a bullet flies inside the cockpit, the pilot lets out a scream, then nothing. Just the sound of a falling plane")
+                                        Tresury-=5000
+                                        War_Exaustion+=0.05
+                                        Mil-=0.01
+                                if Fight_Back_Dogfight==3:
+                                    print("The pilot hears the orders presented to him, he sighs and begins lining the bomber to the city")
+                                    if War_Exaustion<=0.1:
+                                        print("He begins speeding up towards the city\nhe says nothing, just moves forward.\nALTATUDE TOO LOW ALTATUDE TOO LOW the monitor screams, the pilot dosent look back\nBOOOM, the pilot hit the target")
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                        Enemy.change_mil(0.1)
+                                    else: 
+                                        print("The the pilot begins to speak, no advisor the pilot himself \n'Great leader, I have a spouse and kids, I cannot take this order'\nHis radar shows him slowly gliding to the city, he never appears again")
+                                        Tresury-=10000
+                                        Mil-=0.03
+                                        War_Exaustion+=0.06
+
+                            else:
+                                pass
+                        if Surrender_Dogfight==4:
+                            print("The pilot begins diving down faster then ever his plane speeding faster then ever\nALTATUDE TO LOW ALTAUDE TO LOW\n'Sir the pilot wants to know when they should pull up' your advisor says'")
+                            Dive_down_surrender=int(input("At what hight should he bail: 3000ft(1), 2000ft(2), 1000ft(3), 500ft(4), 100ft(5), Ground Level(6): "))
+                            #3k ft
+                            if Dive_down_surrender==1:
+                                Dive_down_random=random.randint(1,round(Mil*20))
+                                if Dive_down_random==1:
+                                    print("Your pilot begins diving lower and lower, at 3000ft they yank their plane up however to no avail, the plane begins falling faster and faster as the pilot pushes buttons\nSTALL STALL STALL\nthe pilot screams realizing his death.\nBOOOOM, then the radars go down")
+                                    Tresury-=7000
+                                    Mil-=0.03
+                                else:
+                                    print("Your pilot begins going down and down, at 3000ft they yank the plane up, dashing farther and farther. The pilot thinks he lost the enemy planes 'Great leader I think we lost them'")
+                                    Dive_down_random=random.randint(1,6-round(Enemy_Mil*5))
+                                    if Dive_down_random==1:
+                                        print("Rakatakataka the bullets fly,\nThe eneemy spotted them, the plane beings to dash faster and faster it is to no avail.\n BOOOOOM is heared in the radio, then just static")
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                    else:
+                                        print("He soon returns to the hangers with little fame.")
+                                    Dive_down_random=0
+
+
+
+                            #2k ft
+                            if Dive_down_surrender==2:
+                                Dive_down_random=random.randint(1,round(Mil*15))
+                                if Dive_down_random==1:
+                                    print("The pilot begins twirling round and round as they reach 2000 ft,\nThe pilot begins pushing the throttle back attamping to level\nCuLunk the throttle of the plane falls off 'OH GOD NO' the pilot says the plane begins spiralling out of control,\n 1000 FEET\n500 FEET the alotmeter screams, \nLOW LOW LOW----BOOOM, the plane smashes on the ground")
+                                    Tresury-=7000
+                                    Mil-=0.03
+                                else:
+                                    print("Your pilot begins flying down and down to 2000ft beutifully dashing around as if it was dancing\nAt 2000ft the pilot yanks the throttle forward, as he begins to stablize the plane.")
+                                    Dive_down_random=random.randint(1,11-round(Enemy_Mil*10))
+                                    if Dive_down_random==1:
+                                        print("But, this show wasent unnoticed by the enemy fighters\nAll bullets fly\nRakatakatakataka the bullets roar around your plane\nYou hear the pilot's head rip off of his body by a bullet smashing through the windshield\nTSHAAABOOM, and the plane is down")
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                    else:
+                                        print("Your pilot returns to the hanger with a very small amount of fame.")
+                                        War_Exaustion-=0.02
+
+
+                            #1k ft
+                            if Dive_down_surrender==3:
+                                Dive_down_random=random.randint(1,round(Mil*10))
+                                if Dive_down_random==1:
+                                    print("The pilot begins dashing lower and lower \n2000FT DROPPING, 2000FT DROPPING The altometer calls, they are gonna go lower.\nat 1000ft the pilot pulls up however the engines begin to slow down quickly\n'I think a cog went loose!' the pilot calls urgently,\nThe pilot quickly bails out of the plane and the plane slowly glides down to a crash.")
+                                    Tresury-=7000
+                                    Mil-=0.03
+                                else:
+                                    Dive_down_random=random.randint(1,15-round(Enemy_Mil*10))
+                                    print("The pilot begins flying lower and lower\n2000FT the altometer declares, too high.\n1500FT, too high\n1000FT, perfect.\nThe pilot begins slowly bring up the plane to a stable position, the plane has reached 1000 feet")
+                                    if Dive_down_random==1:
+                                        print("The pilot looks back and arround his plane assesing the situation.\nIn the corner of his eye he spots a large bird in the distance.\nBut those aint birds\nRakataka the bullets fly at the plane hitting every single part of it. The helmet of the pilot instantly gets hit by a flying bullet\n'AHHH' he gasps for air, but no air is there. His death, will sadden the entire nation")
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                    else:
+                                        print("The pilot returns to the hanger with some fame")
+                                        War_Exaustion-=0.08
+
+                            #500 ft
+                            if Dive_down_surrender==4:
+                                Dive_down_random=random.randint(1,round(Mil*5))
+                                if Dive_down_random==1:
+                                    print("The pilot begins diving down with a near 90º angle, faster faster, lower lower. \nThey begins diving lower, going faster\n500FT the altometer calls, he yanks the throttle back, and the plane begins to curve, but they have gone to fast\n'No No No No' they call as the plane approaches crash zone.\nPSSSSHHH, the plane hits the gorund, and only static is heard")
+                                    Tresury-=7000
+                                    Mil-=0.03
+                                else:
+                                    Dive_down_random=random.randint(1,21-round(Enemy_Mil*10))
+                                    print("The pilot begins diving lower and lower with a naer 90º angle. Lower, lower, lower\n1000FT the altometer calls\n500FT it calls, the pilot begins pulling back the throttle butifly, and with a quick curve stablaizes at 500ft")
+                                    if Dive_down_random==1:
+                                        print("This dive wasent unoticed by the enemy planes, a gunner from one of the plane slowly turns his gun towards the pilot.\nTchaBOOM, the bullet fires hitting your pilots wing\n'MAYDAY, MAYDAY' he calls\nBut he called mayday a bit too late. The plane crashes on the ground witha big swoop")
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                    else:
+                                        print("The pilot returns to the hanger with a good amount of fame")
+                                        War_Exaustion-=0.1
+
+
+                            #100 ft
+                            if Dive_down_surrender==5:
+                                Dive_down_random=random.randint(1,round(Mil*2))
+                                if Dive_down_random==1:
+                                    print("The pilot attempts to do the impossible, 100 feet, and he begins to dive\nlower, lower, lower\n1000\n500\n200\n100. Perfect\nHe lets go of the throttle in relaxation, but that aint what you do at 100ft.\nBut he realized too late.")
+                                    Tresury-=7000
+                                    Mil-=0.03
+                                else:
+                                    Dive_down_random=random.randint(1,26-round(Enemy_Mil*10))
+                                    print("The pilot laughs, 'this is easy work he says'.\nThey begin diving faster and faster, even humming red baron under their breath\nat 100ft they pull up\nperfectly streight, didnt break a sweat")
+                                    if Dive_down_random==1:
+                                        print("But another madlad there will always be. Right behind them they notice an enemy plane\nPTSHHHH\nThe air leaves the plane, But, the pilot knows its fine, 100ft aint much.\nBut the bullet in his head aint fine.")
+                                        Tresury-=7000
+                                        Mil-=0.03
+                                    else:
+                                        print("The pilot returns to the hanger with alot of fame")
+                                        War_Exaustion-=0.2
+                        if Surrender_Dogfight==5:
+                            print("The pilot hears the orders presented to him, he sighs and begins lining the bomber to the city")
+                            if War_Exaustion<=0.1:
+                                print("He begins speeding up towards the city\nhe says nothing, just moves forward.\nALTATUDE TOO LOW ALTATUDE TOO LOW the monitor screams, the pilot dosent look back\nBOOOM, the pilot hit the target")
+                                Tresury-=7000
+                                Mil-=0.03
+                                Enemy.change_mil(0.05)
+                            else:
+                                print("The the pilot begins to speak, no advisor the pilot himself \n'Great leader, I have a spouse and kids, I cannot take this order'\nHis radar shows him slowly gliding to the city, he never appears again")
+                                Tresury-=10000
+                                Mil-=0.03
+                                War_Exaustion+=0.06
+                    else:
+                        print("Your bomber slowly turns around hoping to not catch the eyes of the opponents fighters. \nFshhhhh the bomber rotates luckily evading the opponents fighters... for now.")
+                        print()
+                        print("You have evaded the enemy but didnt drop the bombs")
+            #elif Enemy_Mil>=0.25: #Has AA add AA dodge
+                pass
+            else: #Has Nothing
+                pass
+        if Combat_Selection==3 and Mil>0.2: #Add many permutations depending on what the opponents fighting force is and what you want to do.
+            pass
+        if Combat_Selection==4: #Add permutations of stealth v going in, not getting detected by guards and then eventually surprising them from the back, or just going in guns blazing
+            pass
+
+        if Combat_Selection==5: #Auto-ends combat, bc of haste you loose some of ur mil power
+            print("Yout forces quickly retreat away from the camp, you loose some military power because of the haste")
+            Mil-=0.02
+        if Combat_Selection==6: #Camping out will give you a short boost to mil power however you might be attacked by surprise, after campout reeniciate combat.
+            pass
+        if Combat_Selection==7: #Should give you debuff but raises opinion in certian countries
+            pass
+      
+        if War_Type==2: #Rural
+            pass
+        if War_Type==3: #Forest
+            pass
+
+    return[Mil, Tresury]
+
+
+#GAMELOOP
+
+print("")
+print("8888888888          d8b                                                        ")
+print("888                 Y8P                                                        ")
+print("888                                                                            ")
+print("8888888    88888b.  888  .d8888b      88888b.   8888b.  88888b.d88b.   .d88b.  ")
+print("888        888  88b 888 d88P          888  88b      88b 888  888  88b d8P  Y8b ")
+print("888        888  888 888 888           888  888 .d888888 888  888  888 88888888 ")
+print("888        888 d88P 888 Y88b.         888  888 888  888 888  888  888 Y8b.     ")
+print("8888888888 88888P   888  'Y8888P      888  888  Y888888 888  888  888  'Y8888  ")
+print("           888                                                                 ")
+print("           888                                                                 ")
+print("           888                                                                 ")
+print("                             The Text Based Grand Strategy")
+print()
+print()
+print()
+input()
+print("After eight long years of war, the guns have fallen silent. Against all odds, we have broken free. What began as an uprising in the hills has ended in the birth of our nation, carved from the ashes of the Democratic Republic of the Congo. Our lands stretch from the mountains in the east to the coast along the Indian Ocean, bordered by Uganda, Rwanda, and Tanzania. The rivers still run red from battles fought for every village, every crossing, every dream of freedom. Tens of thousands have died for this flag — and for you, Great Leader. The Congolese called us rebels. The world called us separatists. But the truth is simpler: we were prisoners who refused to stay in our cage. Now the diplomats from Europe and the United Nations arrive, preaching “democracy” as if it were salvation. But we have seen what their democracy brings — empty promises, corrupt elections, and leaders who bow to the West while their people starve. Democracy is a luxury for nations at peace. We are not at peace. We will build order first — discipline, unity, and strength. From that, a nation will rise that cannot be bribed, bullied, or broken. The people chant your name in the streets of our coastal capital. The army salutes your banner. History watches. The revolution is over, Great Leader. The state is yours. What kind of ruler will you become?")
+input("")
+print()
+print()
+Country_Name=input("What is the name of our new country Great Leader?: ")
+
+
+
+#Main Game
+
+
+while True:
+    print()
+    print()
+    print(f"Year {Year}")
+    country_finances(Tresury,GDP,Growth,Pop,Mil)
+    User_Choice_Main=int(input("What would you like to do Great Leader? Internal Issues(1) Forign Diplomacy(2) Advance to the next year(3): "))
+    
+    # Internal stuff
+    if User_Choice_Main==1:
+        print()
+        User_Choice_Internal=int(input("What would you like to see Great Leader: Diplomacy(1) Millitary(2) Economy(UNDER DEVELOPMENT) Return(4)"))
+        if User_Choice_Internal==1:
+            print(f"We are currently at war with {At_War_With_Visual}")
+            print()
+            if At_War_With: #War support calc
+                if War_Exaustion==0:
+                    InternalTemp1="Unqestionable"
+                elif War_Exaustion<=0.1:
+                    InternalTemp1="Total"
+                elif War_Exaustion<=0.2:
+                    InternalTemp1="Great"
+                elif War_Exaustion<=0.3:
+                    InternalTemp1="High"
+                elif War_Exaustion<=0.4:
+                    InternalTemp1="Good"
+                elif War_Exaustion<=0.5:
+                    InternalTemp1-"Middling"
+                elif War_Exaustion<=0.6:
+                    InternalTemp1="Bad"
+                elif War_Exaustion<=0.7:
+                    InternalTemp1="Low"
+                elif War_Exaustion<=0.8:
+                    InternalTemp1="Slim"
+                elif War_Exaustion<=0.9:
+                    InternalTemp1="Horrible"
+                elif War_Exaustion<1:
+                    InternalTemp1="Near None"
+                else:
+                    InternalTemp1="None"
+            print(f"Our war support is currently {InternalTemp1}")
+            if War_Exaustion>=0.8:
+                print("Soldiers might start rebelling!")
+        if User_Choice_Internal==2:
+            User_Choice_Internal=int(input("What would you like to do: Increese your millitary strength(1), Decreese your millitary strength(2), Return(3)"))
+            if User_Choice_Internal==1:
+                print("How much would you like to spend on your military?")
+                print(f"Money: ${Tresury}")
+                print()
+                Money_mil=int(input("Put how much money you would like to spend, DO NOT put any shortcuts (k, M, B, T ect)"))
+                Mil+=0.1*(Money_mil/10000000)
+                Mil=round(Mil, 2)
+            if User_Choice_Internal==2:
+                print("How much would you like to regress your military? (Will return money)")
+                print(f"Military power: {Mil}")
+                print()
+                Money_mil=int(input("How much would you like to regress (write decimal amount eg if mil is 0.5 and you write 0.11 mil is 0.39)?: "))
+                Mil-=Money_mil
+                Mil=round(Mil,2)
+                Tresury+=Money_mil*10000000
+            if User_Choice_Internal==3: #Add economic stuff EG stocks, investing ect
+                pass
+        if User_Choice_Internal==3:
+            pass
+        if User_Choice_Internal==4:
+            pass
+    
+    #Contatct with countries ect.
+    if User_Choice_Main==2:
+        print()
+        print()
+        print(Countries_Visual)
+        print()
+        User_Choice_Country=int(input("What Country Would you like to talk to?:"))
+        print()
+        print(f"Calling: {Countries_Visual[User_Choice_Country]}")
+        print("...")
+        Chosen_Country=(Countries[User_Choice_Country])
+        Tresury=Chosen_Country.interaction(Country_Name, Tresury, Mil)
+
+
+    #Next Year
+    if User_Choice_Main==3:
+        if Growth>-1:
+            GDP=GDP*(1+(Growth/100))
+        else:
+            GDP=GDP*(1-(Growth/100))
+        Tresury = Tresury + ((Tax_rate/100)*(GDP/Pop)*(Tax_effectivness/100))
+
+        #Events:
+
+        #GEOPOLITCS
+
+        #War Checks
+        At_War_With=[]
+        At_War_With_Visual=[]
+        for i in range (Country_Amount):
+            WarI=i+1
+            Country_Checked=Countries[WarI]
+            if Country_Checked.war_test()==True:
+                War_Declerations.append(Country_Checked.get_name())
+            if Country_Checked.war_check()==True:
+                At_War_With.append(Country_Checked)
+                At_War_With_Visual.append(Country_Checked.get_name())
+    
+            
+
+        #Empty Placeholders
+        
+        if War_Declerations==[]:
+            War_Declerations="no country"
+
+        #Ending Announcment
+
+        if len(War_Declerations)==1 or War_Declerations=="no country":
+            print()
+            print(f"Great leader! This year has been a beutiful year for our country, under your leadership we have continuosly prospered and enjoyed many benefits that you have provided for us. But alas for the yearly news: this year {War_Declerations} has declared war on you.")
+            print()
+        else:
+            print()
+            print(f"Great leader! This year has been a beutiful year for our country, under your leadership we have continuosly prospered and enjoyed many benefits that you have provided for us. But alas for the yearly news: this year {War_Declerations} have declared war on you. But I assure you all these countries will fall to the power of {Country_Name}'s Army!")
+            print()
+        #WAR TIME BABY
+        War_Resolututions=len(At_War_With)
+        for i in range (War_Resolututions):
+            WarI2=At_War_With[i]
+            WarI3=At_War_With_Visual[i]
+            Mil_sets=war_loop(WarI3, WarI2.get_mil(), Mil, Country_Name, War_Exaustion, Tresury, WarI2)
+            Mil_sets[0]=Mil
+            Mil_sets[1]=Tresury
+        
+        #TBA: Them attacking you
+
+        #TBA: War exasution calculation
+        
+        Year+=1
+
+        #Dependable Var Resets:
+        War_Declerations=[]
